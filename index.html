@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أدواتي السريعة | أدوات رقمية مجانية</title>
+    <!-- خط تجوال من جوجل -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- مكتبة إنشاء الباركود QR -->
+    <script src="https://cloudflare.com"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --ad-bg: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* مساحات الإعلانات */
+        .ad-banner {
+            background-color: var(--ad-bg);
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin: 1.5rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+        }
+
+        .ad-banner span {
+            font-size: 0.85rem;
+            background: #e2e8f0;
+            padding: 2px 10px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+
+        /* شريط التنقل بين الأدوات */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        /* بطاقات الأدوات */
+        .tool-section {
+            display: none;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tool-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tool-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 0.5rem;
+        }
+
+        /* عناصر الإدخال والأزرار */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"], input[type="url"], textarea, select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-success {
+            background: #10b981;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        /* تنسيقات أداة الصور */
+        .upload-box {
+            border: 2px dashed var(--primary);
+            background: #eff6ff;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .image-preview-container {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-color);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .image-preview-container img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        /* تنسيقات أداة الباركود */
+        #qrcode-container {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: var(--bg-color);
+            border-radius: 12px;
+            min-height: 200px;
+        }
+
+        /* تنسيقات عداد الكلمات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-color);
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            background: #1e293b;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.7rem; }
+            .tool-section { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>⚡ أدواتي السريعة</h1>
+        <p>مجموعة أدوات رقمية مجانية وسريعة لإنجاز مهامك اليومية بضغطة زر</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- مساحة إعلانية علوية (728x90) -->
+        <div class="ad-banner" id="ad-top">
+            <span>إعلان</span>
+            <p>مساحة إعلانية علوية (ضع كود الإعلان الخاص بك هنا - 728x90)</p>
+        </div>
+
+        <!-- أزرار التنقل بين الأدوات -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTool('image-compressor', this)">🖼️ ضغط وتصغير الصور</button>
+            <button class="tab-btn" onclick="openTool('qr-generator', this)">📱 إنشاء باركود QR</button>
+            <button class="tab-btn" onclick="openTool('word-counter', this)">📝 عداد الكلمات والأحرف</button>
+        </div>
+
+        <!-- الأداة 1: ضغط وتصغير حجم الصور -->
+        <div id="image-compressor" class="tool-section active">
+            <h2 class="tool-title">ضغط وتصغير حجم الصور</h2>
+            <p style="margin-bottom: 1rem; color: var(--text-muted);">قم بتقليل حجم صورك مع الحفاظ على جودتها لتسريع موقعك أو مشاركتها بسهولة (تتم المعالجة في متصفحك بخصوصية تامة).</p>
+            
+            <div class="upload-box" onclick="document.getElementById('imageInput').click()">
+                <p style="font-size: 1.2rem; font-weight: 700; color: var(--primary);">اضغط هنا لاختيار صورة من جهازك</p>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">يدعم صيغ JPG, PNG, WEBP</p>
+                <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+            </div>
+
+            <div class="form-group">
+                <label for="qualityRange">جودة الضغط: <span id="qualityValue">70%</span></label>
+                <input type="range" id="qualityRange" min="10" max="95" value="70" style="width: 100%;" oninput="updateQualityLabel()">
+            </div>
+
+            <div class="image-preview-container" id="imagePreviewBox">
+                <img id="compressedPreview" src="" alt="معاينة الصورة">
+                <p id="sizeInfo" style="margin-bottom: 1rem; font-weight: 700;"></p>
+                <a id="downloadImageBtn" class="btn btn-success" download="compressed-image.jpg">⬇️ تحميل الصورة المضغوطة</a>
+            </div>
+        </div>
+
+        <!-- الأداة 2: إنشاء باركود QR -->
+        <div id="qr-generator" class="tool-section">
