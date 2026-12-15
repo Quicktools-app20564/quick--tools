@@ -6,12 +6,12 @@
     <title>أدواتي السريعة | أدوات رقمية مجانية</title>
     
     <!-- خط Tajawal العربي من Google Fonts -->
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     
     <!-- مكتبة توليد رموز QR عبر CDN موثوق -->
-    <script src="https://cloudflare.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <!-- ========================================== -->
     <!-- مساحة كود Adsterra في وسم HEAD (مثل Popunder) -->
@@ -369,3 +369,304 @@
 
         <!-- أزرار التنقل بين الأدوات -->
         <div class="tabs">
+            <button class="tab-btn active" type="button" id="tab-image" role="tab" aria-selected="true" aria-controls="image-tool" data-tool="image-tool">ضغط الصور</button>
+            <button class="tab-btn" type="button" id="tab-qr" role="tab" aria-selected="false" aria-controls="qr-tool" data-tool="qr-tool">مولد QR</button>
+            <button class="tab-btn" type="button" id="tab-counter" role="tab" aria-selected="false" aria-controls="counter-tool" data-tool="counter-tool">عداد الكلمات</button>
+        </div>
+
+        <main>
+            <section class="tool-card active" id="image-tool" role="tabpanel" aria-labelledby="tab-image">
+                <h2 class="tool-title">ضغط الصور</h2>
+                <p class="tool-desc">قلّل حجم صورك مباشرة في المتصفح، دون رفعها إلى أي خادم.</p>
+
+                <div class="form-group">
+                    <label for="image-input">اختر صورة أو اسحبها إلى المنطقة أدناه</label>
+                    <input id="image-input" type="file" accept="image/*" hidden>
+                    <div class="upload-area" id="upload-area" role="button" tabindex="0" aria-controls="image-input">
+                        <strong>اضغط لاختيار صورة</strong>
+                        <p>يدعم المتصفح صيغ الصور المعتادة</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="quality-input">جودة الصورة</label>
+                    <div class="range-wrapper">
+                        <input id="quality-input" type="range" min="10" max="100" value="80">
+                        <output id="quality-value" for="quality-input">80%</output>
+                    </div>
+                </div>
+
+                <p id="image-message" role="status" aria-live="polite"></p>
+                <div class="result-box" id="image-result">
+                    <div class="size-info">
+                        <span>الحجم الأصلي: <span id="original-size">-</span></span>
+                        <span>بعد الضغط: <span id="compressed-size">-</span></span>
+                    </div>
+                    <img class="preview-img" id="image-preview" alt="معاينة الصورة المضغوطة">
+                    <a class="btn btn-success" id="download-image" download="compressed-image.jpg">تنزيل الصورة المضغوطة</a>
+                </div>
+            </section>
+
+            <section class="tool-card" id="qr-tool" role="tabpanel" aria-labelledby="tab-qr" hidden>
+                <h2 class="tool-title">مولد رموز QR</h2>
+                <p class="tool-desc">أدخل نصاً أو رابطاً لإنشاء رمز QR قابل للتنزيل.</p>
+                <div class="form-group">
+                    <label for="qr-text">النص أو الرابط</label>
+                    <textarea id="qr-text" rows="4" placeholder="https://example.com"></textarea>
+                </div>
+                <button class="btn" id="generate-qr" type="button">إنشاء رمز QR</button>
+                <p id="qr-message" role="status" aria-live="polite"></p>
+                <div class="qr-output">
+                    <div id="qrcode" aria-label="رمز QR الناتج"></div>
+                    <a class="btn btn-success" id="download-qr" download="qrcode.png" hidden>تنزيل رمز QR</a>
+                </div>
+            </section>
+
+            <section class="tool-card" id="counter-tool" role="tabpanel" aria-labelledby="tab-counter" hidden>
+                <h2 class="tool-title">عداد الكلمات</h2>
+                <p class="tool-desc">إحصاءات فورية للنص، تشمل الكلمات والأحرف والجمل ووقت القراءة.</p>
+                <div class="form-group">
+                    <label for="counter-text">أدخل النص</label>
+                    <textarea id="counter-text" rows="8" placeholder="اكتب أو الصق النص هنا..."></textarea>
+                </div>
+                <div class="action-row">
+                    <button class="btn btn-outline" id="copy-text" type="button">نسخ النص</button>
+                    <button class="btn btn-outline" id="clear-text" type="button">مسح النص</button>
+                </div>
+                <p id="counter-message" role="status" aria-live="polite"></p>
+                <div class="stats-grid" aria-live="polite">
+                    <div class="stat-card"><span class="stat-val" id="word-count">0</span><span class="stat-name">الكلمات</span></div>
+                    <div class="stat-card"><span class="stat-val" id="char-count">0</span><span class="stat-name">الأحرف</span></div>
+                    <div class="stat-card"><span class="stat-val" id="char-no-spaces-count">0</span><span class="stat-name">الأحرف دون مسافات</span></div>
+                    <div class="stat-card"><span class="stat-val" id="sentence-count">0</span><span class="stat-name">الجمل</span></div>
+                    <div class="stat-card"><span class="stat-val" id="reading-time">0</span><span class="stat-name">دقائق القراءة</span></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>أدوات مجانية وسهلة الاستخدام، تعمل مباشرة في متصفحك.</p>
+    </footer>
+
+    <script>
+        const tabButtons = document.querySelectorAll(".tab-btn");
+        const toolCards = document.querySelectorAll(".tool-card");
+
+        tabButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                tabButtons.forEach((tab) => {
+                    const selected = tab === button;
+                    tab.classList.toggle("active", selected);
+                    tab.setAttribute("aria-selected", String(selected));
+                });
+                toolCards.forEach((card) => {
+                    const selected = card.id === button.dataset.tool;
+                    card.classList.toggle("active", selected);
+                    card.hidden = !selected;
+                });
+            });
+        });
+
+        const imageInput = document.getElementById("image-input");
+        const uploadArea = document.getElementById("upload-area");
+        const qualityInput = document.getElementById("quality-input");
+        const qualityValue = document.getElementById("quality-value");
+        const imageMessage = document.getElementById("image-message");
+        const imageResult = document.getElementById("image-result");
+        const imagePreview = document.getElementById("image-preview");
+        const downloadImage = document.getElementById("download-image");
+        let selectedImage = null;
+        let compressedUrl = null;
+        let compressionRequest = 0;
+        let imageLoadRequest = 0;
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) return `${bytes} بايت`;
+            const units = ["KB", "MB", "GB"];
+            let size = bytes / 1024;
+            let unit = 0;
+            while (size >= 1024 && unit < units.length - 1) {
+                size /= 1024;
+                unit += 1;
+            }
+            return `${size.toFixed(1)} ${units[unit]}`;
+        }
+
+        function compressImage() {
+            if (!selectedImage) return;
+            const request = ++compressionRequest;
+            const canvas = document.createElement("canvas");
+            canvas.width = selectedImage.image.naturalWidth;
+            canvas.height = selectedImage.image.naturalHeight;
+            const context = canvas.getContext("2d");
+            if (!context) {
+                imageMessage.textContent = "تعذر تهيئة ضغط الصورة في هذا المتصفح.";
+                return;
+            }
+            try {
+                context.fillStyle = "#ffffff";
+                context.fillRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(selectedImage.image, 0, 0);
+                canvas.toBlob((blob) => {
+                    if (request !== compressionRequest) return;
+                    if (!blob) {
+                        imageMessage.textContent = "تعذر ضغط هذه الصورة. جرّب صورة أخرى.";
+                        return;
+                    }
+                    if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+                    compressedUrl = URL.createObjectURL(blob);
+                    imagePreview.src = compressedUrl;
+                    downloadImage.href = compressedUrl;
+                    document.getElementById("original-size").textContent = formatBytes(selectedImage.file.size);
+                    document.getElementById("compressed-size").textContent = formatBytes(blob.size);
+                    imageResult.style.display = "block";
+                    imageMessage.textContent = blob.size < selectedImage.file.size
+                        ? `تم ضغط الصورة بنسبة ${Math.round((1 - blob.size / selectedImage.file.size) * 100)}%.`
+                        : "تم تجهيز الصورة، لكن الحجم لم ينخفض؛ جرّب تقليل الجودة.";
+                }, "image/jpeg", Number(qualityInput.value) / 100);
+            } catch (error) {
+                imageMessage.textContent = "تعذر ضغط هذه الصورة في المتصفح.";
+                console.error("Image compression failed:", error);
+            }
+        }
+
+        function loadImage(file) {
+            const request = ++imageLoadRequest;
+            if (!file || !file.type.startsWith("image/")) {
+                selectedImage = null;
+                compressionRequest += 1;
+                imageResult.style.display = "none";
+                imageMessage.textContent = "يرجى اختيار ملف صورة صالح.";
+                return;
+            }
+            selectedImage = null;
+            compressionRequest += 1;
+            imageResult.style.display = "none";
+            imageMessage.textContent = "جارٍ تحميل الصورة...";
+            const sourceUrl = URL.createObjectURL(file);
+            const image = new Image();
+            image.onload = () => {
+                URL.revokeObjectURL(sourceUrl);
+                if (request !== imageLoadRequest) return;
+                selectedImage = { file, image };
+                imageMessage.textContent = "";
+                compressImage();
+            };
+            image.onerror = () => {
+                URL.revokeObjectURL(sourceUrl);
+                if (request !== imageLoadRequest) return;
+                imageMessage.textContent = "تعذر فتح الصورة. اختر ملف صورة صالحاً.";
+            };
+            image.src = sourceUrl;
+        }
+
+        uploadArea.addEventListener("click", () => imageInput.click());
+        uploadArea.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                imageInput.click();
+            }
+        });
+        imageInput.addEventListener("change", () => loadImage(imageInput.files[0]));
+        qualityInput.addEventListener("input", () => {
+            qualityValue.value = `${qualityInput.value}%`;
+            qualityValue.textContent = `${qualityInput.value}%`;
+            compressImage();
+        });
+        ["dragenter", "dragover"].forEach((eventName) => {
+            uploadArea.addEventListener(eventName, (event) => {
+                event.preventDefault();
+                uploadArea.style.backgroundColor = "#dbeafe";
+            });
+        });
+        ["dragleave", "drop"].forEach((eventName) => {
+            uploadArea.addEventListener(eventName, (event) => {
+                event.preventDefault();
+                uploadArea.style.backgroundColor = "";
+            });
+        });
+        uploadArea.addEventListener("drop", (event) => loadImage(event.dataTransfer.files[0]));
+        window.addEventListener("beforeunload", () => {
+            if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+        });
+
+        const qrText = document.getElementById("qr-text");
+        const qrContainer = document.getElementById("qrcode");
+        const qrMessage = document.getElementById("qr-message");
+        const downloadQr = document.getElementById("download-qr");
+        document.getElementById("generate-qr").addEventListener("click", () => {
+            const text = qrText.value.trim();
+            qrMessage.textContent = "";
+            downloadQr.hidden = true;
+            qrContainer.replaceChildren();
+            if (!text) {
+                qrMessage.textContent = "أدخل نصاً أو رابطاً أولاً.";
+                return;
+            }
+            if (typeof QRCode === "undefined") {
+                qrMessage.textContent = "تعذر تحميل مكتبة QR. تحقق من اتصالك بالإنترنت ثم أعد تحميل الصفحة.";
+                return;
+            }
+            try {
+                new QRCode(qrContainer, {
+                    text,
+                    width: 220,
+                    height: 220,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+                qrContainer.style.display = "block";
+                const canvas = qrContainer.querySelector("canvas");
+                const qrImage = qrContainer.querySelector("img");
+                if (canvas) {
+                    downloadQr.href = canvas.toDataURL("image/png");
+                } else if (qrImage && qrImage.src) {
+                    downloadQr.href = qrImage.src;
+                } else {
+                    qrMessage.textContent = "تم إنشاء الرمز، لكن تعذر تجهيز تنزيله.";
+                    return;
+                }
+                downloadQr.hidden = false;
+            } catch (error) {
+                qrMessage.textContent = "تعذر إنشاء رمز QR لهذا النص.";
+                console.error("QR generation failed:", error);
+            }
+        });
+
+        const counterText = document.getElementById("counter-text");
+        const counterMessage = document.getElementById("counter-message");
+        function updateWordCount() {
+            const text = counterText.value;
+            const trimmedText = text.trim();
+            const words = trimmedText ? trimmedText.split(/\s+/u).length : 0;
+            const sentences = trimmedText ? trimmedText.split(/[.!?؟]+/u).filter((part) => part.trim()).length : 0;
+            document.getElementById("word-count").textContent = words;
+            document.getElementById("char-count").textContent = [...text].length;
+            document.getElementById("char-no-spaces-count").textContent = [...text.replace(/\s/gu, "")].length;
+            document.getElementById("sentence-count").textContent = sentences;
+            document.getElementById("reading-time").textContent = words ? Math.ceil(words / 200) : 0;
+        }
+        counterText.addEventListener("input", updateWordCount);
+        document.getElementById("clear-text").addEventListener("click", () => {
+            counterText.value = "";
+            counterMessage.textContent = "";
+            updateWordCount();
+            counterText.focus();
+        });
+        document.getElementById("copy-text").addEventListener("click", async () => {
+            if (!counterText.value) {
+                counterMessage.textContent = "لا يوجد نص لنسخه.";
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(counterText.value);
+                counterMessage.textContent = "تم نسخ النص.";
+            } catch (error) {
+                counterMessage.textContent = "تعذر النسخ تلقائياً؛ حدد النص وانسخه يدوياً.";
+            }
+        });
+    </script>
+</body>
+</html>
